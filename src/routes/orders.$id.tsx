@@ -158,7 +158,9 @@ function OrderDetailPage() {
     ...initial,
     items: orderItems(initial).map((item) => ({
       ...item,
-      sleeves: SLEEVES.includes(item.sleeves as (typeof SLEEVES)[number]) ? item.sleeves : SLEEVES[0],
+      sleeves: SLEEVES.includes(item.sleeves as (typeof SLEEVES)[number])
+        ? item.sleeves
+        : SLEEVES[0],
       other_text: item.other_text ?? "",
     })),
   });
@@ -334,7 +336,8 @@ function OrderDetailPage() {
               </strong>
               {(form.updated_by_role || form.updated_by_name) && (
                 <>
-                  {" "}· Modified at {new Date(form.updated_at).toLocaleString()}, by{" "}
+                  {" "}
+                  · Modified at {new Date(form.updated_at).toLocaleString()}, by{" "}
                   <strong className="font-semibold text-foreground">
                     {form.updated_by_role || form.updated_by_name}
                   </strong>
@@ -452,49 +455,51 @@ function OrderDetailPage() {
               </div>
             </Panel>
 
-            {role !== "Sales Agent" && (
-              <Panel title="Shipping">
-                <Field label="Shipping type">
-                  <select
-                    className={inputClass}
-                    value={shippingType(form.shipping_type)}
-                    onChange={(event) => set("shipping_type", event.target.value)}
-                  >
-                    {SHIPPING_TYPES.map((type) => (
-                      <option key={type}>{type}</option>
-                    ))}
-                  </select>
-                </Field>
-                <Field label="Tracking number">
-                  <input
-                    className={inputClass}
-                    placeholder="Not added"
-                    value={form.tracking_number}
-                    onChange={(event) => set("tracking_number", event.target.value)}
-                  />
-                </Field>
-                <div className="mt-4">
-                  <Field label="Shipping company name / URL">
+            <Panel title="Shipping">
+              <Field label="Shipping type">
+                <select
+                  className={inputClass}
+                  value={shippingType(form.shipping_type)}
+                  onChange={(event) => set("shipping_type", event.target.value)}
+                >
+                  {SHIPPING_TYPES.map((type) => (
+                    <option key={type}>{type}</option>
+                  ))}
+                </select>
+              </Field>
+              {role !== "Sales Agent" && (
+                <>
+                  <Field label="Tracking number">
                     <input
                       className={inputClass}
-                      placeholder="e.g. DHL or https://www.dhl.com"
-                      value={form.shipping_company}
-                      onChange={(event) => set("shipping_company", event.target.value)}
+                      placeholder="Not added"
+                      value={form.tracking_number}
+                      onChange={(event) => set("tracking_number", event.target.value)}
                     />
                   </Field>
-                </div>
-                <div className="mt-4">
-                  <Field label="Dispatch / shipping date">
-                    <input
-                      type="date"
-                      className={inputClass}
-                      value={form.dispatch_date ?? ""}
-                      onChange={(event) => set("dispatch_date", event.target.value || null)}
-                    />
-                  </Field>
-                </div>
-              </Panel>
-            )}
+                  <div className="mt-4">
+                    <Field label="Shipping company name / URL">
+                      <input
+                        className={inputClass}
+                        placeholder="e.g. DHL or https://www.dhl.com"
+                        value={form.shipping_company}
+                        onChange={(event) => set("shipping_company", event.target.value)}
+                      />
+                    </Field>
+                  </div>
+                  <div className="mt-4">
+                    <Field label="Dispatch / shipping date">
+                      <input
+                        type="date"
+                        className={inputClass}
+                        value={form.dispatch_date ?? ""}
+                        onChange={(event) => set("dispatch_date", event.target.value || null)}
+                      />
+                    </Field>
+                  </div>
+                </>
+              )}
+            </Panel>
           </div>
         </div>
 

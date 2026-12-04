@@ -120,8 +120,8 @@ export const updateOrder = createServerFn({ method: "POST" })
     const p = data.patch ?? {};
     // Attribution always comes from the signed-in account, never from the browser.
     const patch: Record<string, unknown> = { updated_by_name: user.name, updated_by_role: role };
-    // Shipping type is set by the roles that see the Shipping panel.
-    if (role !== "Sales Agent" && "shipping_type" in p) {
+    // Every role can choose the shipping type.
+    if ("shipping_type" in p) {
       patch["shipping_type"] = shippingType(p.shipping_type);
     }
     if (role === "Vendor") {
