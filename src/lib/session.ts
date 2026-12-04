@@ -38,9 +38,9 @@ export function canSignUpAs(role: string): role is SignupRole {
   return (SIGNUP_ROLES as readonly string[]).includes(role);
 }
 
-/** Only rejected accounts can be permanently deleted. */
+/** Only rejected or suspended accounts can be permanently deleted. */
 export function canDeleteMember(member: Pick<Member, "status" | "role">): boolean {
-  return member.status === "rejected" && member.role !== "Admin";
+  return (member.status === "rejected" || member.status === "suspended") && member.role !== "Admin";
 }
 
 export const STAGES = [
@@ -66,6 +66,14 @@ export const PRODUCT_TYPES = [
 export const SLEEVE_PLACEHOLDER = "Select Option";
 export const SLEEVES = [SLEEVE_PLACEHOLDER, "Long Sleeves", "Short Sleeves", "Sleeveless"] as const;
 export type Sleeve = (typeof SLEEVES)[number];
+
+/** The first entry is the default for new orders. */
+export const SHIPPING_TYPES = ["Standard Shipping", "Express Shipping"] as const;
+export type ShippingType = (typeof SHIPPING_TYPES)[number];
+
+export function shippingType(value: unknown): ShippingType {
+  return SHIPPING_TYPES.includes(value as ShippingType) ? (value as ShippingType) : SHIPPING_TYPES[0];
+}
 
 export const FABRICS = ["Cotton", "Polyester", "Poly-Cotton", "Fleece", "Ripstop"] as const;
 
@@ -121,6 +129,7 @@ export type Order = {
   tracking_number: string;
   shipping_company: string;
   dispatch_date: string | null;
+  shipping_type: string;
   stage: string;
   sales_notes: string;
   designer_notes: string;
@@ -130,6 +139,7 @@ export type Order = {
   created_by_id: string | null;
   created_by_name: string;
   updated_by_name: string;
+  updated_by_role: string;
   created_at: string;
   updated_at: string;
 };

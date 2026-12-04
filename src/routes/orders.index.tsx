@@ -140,7 +140,7 @@ function OrdersPage() {
                   <span className="block truncate text-sm">{order.created_by_name || "—"}</span>
                   {order.updated_by_name && (
                     <span className="block truncate text-xs text-muted-foreground">
-                      Edited by {order.updated_by_name}
+                      Modified by {order.updated_by_role || order.updated_by_name}
                     </span>
                   )}
                 </span>

@@ -8,11 +8,13 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   FABRICS,
   PRODUCT_TYPES,
+  SHIPPING_TYPES,
   SLEEVES,
   STAGES,
   emptyItem,
   fileList,
   orderItems,
+  shippingType,
   totalUnits,
   type Order,
   type OrderFile,
@@ -292,6 +294,7 @@ function OrderDetailPage() {
           tracking_number: form.tracking_number,
           shipping_company: form.shipping_company,
           dispatch_date: form.dispatch_date,
+          shipping_type: shippingType(form.shipping_type),
           stage: form.stage,
           sales_notes: form.sales_notes,
           sales_agent_name: form.sales_agent_name,
@@ -329,10 +332,13 @@ function OrderDetailPage() {
               <strong className="font-semibold text-foreground">
                 {form.created_by_name || form.created_by_role}
               </strong>
-              {form.updated_by_name && (
+              {(form.updated_by_role || form.updated_by_name) && (
                 <>
-                  {" "}· Last updated {new Date(form.updated_at).toLocaleString()} by{" "}
-                  <strong className="font-semibold text-foreground">{form.updated_by_name}</strong>
+                  {" "}· Modified at {new Date(form.updated_at).toLocaleString()}, by{" "}
+                  <strong className="font-semibold text-foreground">
+                    {form.updated_by_role || form.updated_by_name}
+                  </strong>
+                  {form.updated_by_role && form.updated_by_name && ` (${form.updated_by_name})`}
                 </>
               )}
             </p>
@@ -448,6 +454,17 @@ function OrderDetailPage() {
 
             {role !== "Sales Agent" && (
               <Panel title="Shipping">
+                <Field label="Shipping type">
+                  <select
+                    className={inputClass}
+                    value={shippingType(form.shipping_type)}
+                    onChange={(event) => set("shipping_type", event.target.value)}
+                  >
+                    {SHIPPING_TYPES.map((type) => (
+                      <option key={type}>{type}</option>
+                    ))}
+                  </select>
+                </Field>
                 <Field label="Tracking number">
                   <input
                     className={inputClass}

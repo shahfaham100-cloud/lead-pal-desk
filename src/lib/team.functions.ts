@@ -42,7 +42,7 @@ export const deleteMember = createServerFn({ method: "POST" })
   .inputValidator((data: { id: string }) => ({ id: String(data.id) }))
   .handler(async ({ data }) => {
     const member = await adminTarget(data.id);
-    if (!canDeleteMember(member)) throw new Error("Only rejected accounts can be deleted.");
+    if (!canDeleteMember(member)) throw new Error("Only rejected or suspended accounts can be deleted.");
     const { db, dbToken } = await import("./db.server");
     const { error } = await db().rpc("dsx_user_delete", { p_token: dbToken(), p_id: data.id });
     if (error) throw new Error(error.message);

@@ -94,11 +94,13 @@ export type Database = {
           sales_agent_name: string
           sales_notes: string
           shipping_company: string
+          shipping_type: string
           sizes: NonNullable<Json>
           stage: string
           tracking_number: string
           updated_at: string
           updated_by_name: string
+          updated_by_role: string
           vendor_notes: string
         }
         ComputedFields: never
@@ -126,11 +128,13 @@ export type Database = {
           sales_agent_name?: string
           sales_notes?: string
           shipping_company?: string
+          shipping_type?: string
           sizes?: NonNullable<Json>
           stage?: string
           tracking_number?: string
           updated_at?: string
           updated_by_name?: string
+          updated_by_role?: string
           vendor_notes?: string
         }
         Update: {
@@ -157,11 +161,13 @@ export type Database = {
           sales_agent_name?: string
           sales_notes?: string
           shipping_company?: string
+          shipping_type?: string
           sizes?: NonNullable<Json>
           stage?: string
           tracking_number?: string
           updated_at?: string
           updated_by_name?: string
+          updated_by_role?: string
           vendor_notes?: string
         }
         Relationships: []
@@ -197,11 +203,13 @@ export type Database = {
           sales_agent_name: string
           sales_notes: string
           shipping_company: string
+          shipping_type: string
           sizes: NonNullable<Json>
           stage: string
           tracking_number: string
           updated_at: string
           updated_by_name: string
+          updated_by_role: string
           vendor_notes: string
         }
         SetofOptions: {
@@ -243,11 +251,13 @@ export type Database = {
           sales_agent_name: string
           sales_notes: string
           shipping_company: string
+          shipping_type: string
           sizes: NonNullable<Json>
           stage: string
           tracking_number: string
           updated_at: string
           updated_by_name: string
+          updated_by_role: string
           vendor_notes: string
         }
         SetofOptions: {
@@ -287,11 +297,13 @@ export type Database = {
           sales_agent_name: string
           sales_notes: string
           shipping_company: string
+          shipping_type: string
           sizes: NonNullable<Json>
           stage: string
           tracking_number: string
           updated_at: string
           updated_by_name: string
+          updated_by_role: string
           vendor_notes: string
         }[]
         SetofOptions: {
@@ -327,11 +339,13 @@ export type Database = {
           sales_agent_name: string
           sales_notes: string
           shipping_company: string
+          shipping_type: string
           sizes: NonNullable<Json>
           stage: string
           tracking_number: string
           updated_at: string
           updated_by_name: string
+          updated_by_role: string
           vendor_notes: string
         }[]
         SetofOptions: {
@@ -372,11 +386,13 @@ export type Database = {
           sales_agent_name: string
           sales_notes: string
           shipping_company: string
+          shipping_type: string
           sizes: NonNullable<Json>
           stage: string
           tracking_number: string
           updated_at: string
           updated_by_name: string
+          updated_by_role: string
           vendor_notes: string
         }
         SetofOptions: {

@@ -43,6 +43,13 @@
       "when": 1796375625051,
       "tag": "0005_team_accounts_and_attribution",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796379482179,
+      "tag": "0006_shipping_type_modified_by_role_delete_suspended",
+      "breakpoints": true
     }
   ]
 }

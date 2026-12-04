@@ -6,6 +6,7 @@ import {
   SLEEVES,
   STAGES,
   emptyItem,
+  shippingType,
   type Order,
   type OrderItem,
   type SizeRow,
@@ -100,7 +101,14 @@ export const createOrder = createServerFn({ method: "POST" }).handler(async () =
 export type OrderPatch = Partial<
   Omit<
     Order,
-    "id" | "order_no" | "created_at" | "updated_at" | "created_by_id" | "created_by_name" | "updated_by_name"
+    | "id"
+    | "order_no"
+    | "created_at"
+    | "updated_at"
+    | "created_by_id"
+    | "created_by_name"
+    | "updated_by_name"
+    | "updated_by_role"
   >
 >;
 
@@ -111,7 +119,11 @@ export const updateOrder = createServerFn({ method: "POST" })
     const role = user.role;
     const p = data.patch ?? {};
     // Attribution always comes from the signed-in account, never from the browser.
-    const patch: Record<string, unknown> = { updated_by_name: user.name };
+    const patch: Record<string, unknown> = { updated_by_name: user.name, updated_by_role: role };
+    // Shipping type is set by the roles that see the Shipping panel.
+    if (role !== "Sales Agent" && "shipping_type" in p) {
+      patch["shipping_type"] = shippingType(p.shipping_type);
+    }
     if (role === "Vendor") {
       if ("tracking_number" in p) patch["tracking_number"] = text(p.tracking_number);
       if ("shipping_company" in p) patch["shipping_company"] = text(p.shipping_company, 300);
