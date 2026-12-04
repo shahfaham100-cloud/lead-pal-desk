@@ -7,6 +7,42 @@ export const ROLE_DESCRIPTIONS: Record<Role, string> = {
   Admin: "Full access & settings",
 };
 
+export const SIGNUP_ROLES = ["Sales Agent", "Vendor"] as const;
+export type SignupRole = (typeof SIGNUP_ROLES)[number];
+
+export const STATUSES = ["pending", "approved", "rejected", "suspended"] as const;
+export type AccountStatus = (typeof STATUSES)[number];
+
+export const MIN_PASSWORD = 8;
+
+export type Member = {
+  id: string;
+  email: string;
+  full_name: string;
+  role: Role;
+  status: AccountStatus;
+  created_at: string;
+};
+
+export type CurrentUser = { id: string; name: string; email: string; role: Role };
+
+/** Why an account can't sign in, or null when it can. Only approved accounts get in. */
+export function signInBlock(status: AccountStatus): string | null {
+  if (status === "approved") return null;
+  if (status === "pending") return "Your account is waiting for Admin approval.";
+  if (status === "suspended") return "Your account has been suspended. Contact your Admin.";
+  return "Your account request was rejected. Contact your Admin.";
+}
+
+export function canSignUpAs(role: string): role is SignupRole {
+  return (SIGNUP_ROLES as readonly string[]).includes(role);
+}
+
+/** Only rejected accounts can be permanently deleted. */
+export function canDeleteMember(member: Pick<Member, "status" | "role">): boolean {
+  return member.status === "rejected" && member.role !== "Admin";
+}
+
 export const STAGES = [
   "Awaiting Design",
   "Design Ready",
@@ -91,6 +127,9 @@ export type Order = {
   vendor_notes: string;
   created_by_role: string;
   sales_agent_name: string;
+  created_by_id: string | null;
+  created_by_name: string;
+  updated_by_name: string;
   created_at: string;
   updated_at: string;
 };

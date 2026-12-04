@@ -14,10 +14,67 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_user_roles: {
+        Row: {
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          role: string
+          user_id: string
+        }
+        Update: {
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_user_roles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "app_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_users: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          password_hash: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          full_name?: string
+          id?: string
+          password_hash?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          password_hash?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           color: string
           created_at: string
+          created_by_id: string | null
+          created_by_name: string
           created_by_role: string
           customer_name: string
           delivery_address: string
@@ -41,12 +98,15 @@ export type Database = {
           stage: string
           tracking_number: string
           updated_at: string
+          updated_by_name: string
           vendor_notes: string
         }
         ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
+          created_by_id?: string | null
+          created_by_name?: string
           created_by_role?: string
           customer_name?: string
           delivery_address?: string
@@ -70,11 +130,14 @@ export type Database = {
           stage?: string
           tracking_number?: string
           updated_at?: string
+          updated_by_name?: string
           vendor_notes?: string
         }
         Update: {
           color?: string
           created_at?: string
+          created_by_id?: string | null
+          created_by_name?: string
           created_by_role?: string
           customer_name?: string
           delivery_address?: string
@@ -98,6 +161,7 @@ export type Database = {
           stage?: string
           tracking_number?: string
           updated_at?: string
+          updated_by_name?: string
           vendor_notes?: string
         }
         Relationships: []
@@ -112,6 +176,8 @@ export type Database = {
         Returns: {
           color: string
           created_at: string
+          created_by_id: string | null
+          created_by_name: string
           created_by_role: string
           customer_name: string
           delivery_address: string
@@ -135,6 +201,53 @@ export type Database = {
           stage: string
           tracking_number: string
           updated_at: string
+          updated_by_name: string
+          vendor_notes: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "orders"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      dsx_create_order_by: {
+        Args: {
+          p_items: Json
+          p_role: string
+          p_token: string
+          p_user_id: string
+          p_user_name: string
+        }
+        Returns: {
+          color: string
+          created_at: string
+          created_by_id: string | null
+          created_by_name: string
+          created_by_role: string
+          customer_name: string
+          delivery_address: string
+          designer_notes: string
+          dispatch_date: string | null
+          email: string
+          fabric: string
+          id: string
+          items: NonNullable<Json>
+          mockup_files: NonNullable<Json>
+          mockup_url: string
+          order_no: string
+          phone: string
+          print_files: NonNullable<Json>
+          print_files_url: string
+          product_type: string
+          sales_agent_name: string
+          sales_notes: string
+          shipping_company: string
+          sizes: NonNullable<Json>
+          stage: string
+          tracking_number: string
+          updated_at: string
+          updated_by_name: string
           vendor_notes: string
         }
         SetofOptions: {
@@ -153,6 +266,8 @@ export type Database = {
         Returns: {
           color: string
           created_at: string
+          created_by_id: string | null
+          created_by_name: string
           created_by_role: string
           customer_name: string
           delivery_address: string
@@ -176,6 +291,7 @@ export type Database = {
           stage: string
           tracking_number: string
           updated_at: string
+          updated_by_name: string
           vendor_notes: string
         }[]
         SetofOptions: {
@@ -190,6 +306,8 @@ export type Database = {
         Returns: {
           color: string
           created_at: string
+          created_by_id: string | null
+          created_by_name: string
           created_by_role: string
           customer_name: string
           delivery_address: string
@@ -213,6 +331,7 @@ export type Database = {
           stage: string
           tracking_number: string
           updated_at: string
+          updated_by_name: string
           vendor_notes: string
         }[]
         SetofOptions: {
@@ -232,6 +351,8 @@ export type Database = {
         Returns: {
           color: string
           created_at: string
+          created_by_id: string | null
+          created_by_name: string
           created_by_role: string
           customer_name: string
           delivery_address: string
@@ -255,6 +376,7 @@ export type Database = {
           stage: string
           tracking_number: string
           updated_at: string
+          updated_by_name: string
           vendor_notes: string
         }
         SetofOptions: {
@@ -263,6 +385,42 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      dsx_user_check_password: {
+        Args: { p_id: string; p_password: string; p_token: string }
+        Returns: boolean
+      }
+      dsx_user_delete: {
+        Args: { p_id: string; p_token: string }
+        Returns: boolean
+      }
+      dsx_user_get: { Args: { p_id: string; p_token: string }; Returns: Json }
+      dsx_user_list: { Args: { p_token: string }; Returns: Json }
+      dsx_user_login: {
+        Args: { p_email: string; p_password: string; p_token: string }
+        Returns: Json
+      }
+      dsx_user_set_name: {
+        Args: { p_id: string; p_name: string; p_token: string }
+        Returns: boolean
+      }
+      dsx_user_set_password: {
+        Args: { p_id: string; p_password: string; p_token: string }
+        Returns: boolean
+      }
+      dsx_user_set_status: {
+        Args: { p_id: string; p_status: string; p_token: string }
+        Returns: boolean
+      }
+      dsx_user_signup: {
+        Args: {
+          p_email: string
+          p_name: string
+          p_password: string
+          p_role: string
+          p_token: string
+        }
+        Returns: string
       }
     }
     Enums: {

@@ -36,6 +36,13 @@
       "when": 1795080418139,
       "tag": "0004_harden_update_and_file_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796375625051,
+      "tag": "0005_team_accounts_and_attribution",
+      "breakpoints": true
     }
   ]
 }

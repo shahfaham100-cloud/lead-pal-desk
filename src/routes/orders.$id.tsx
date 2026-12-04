@@ -145,7 +145,7 @@ function FileField({
 }
 
 function OrderDetailPage() {
-  const { role, order: initial } = Route.useLoaderData();
+  const { role, user, order: initial } = Route.useLoaderData();
   const router = useRouter();
   const save = useServerFn(updateOrder);
   const remove = useServerFn(deleteOrder);
@@ -315,7 +315,7 @@ function OrderDetailPage() {
 
   return (
     <div className="min-h-screen">
-      <AppHeader role={role} />
+      <AppHeader user={user} />
       <main className="mx-auto max-w-6xl px-6 py-8">
         <Link to="/orders" className="text-sm text-muted-foreground hover:text-foreground">
           ← Back to orders
@@ -325,7 +325,16 @@ function OrderDetailPage() {
           <div>
             <h1 className="font-mono text-2xl font-bold">{form.order_no}</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Created {new Date(form.created_at).toLocaleDateString()} · {form.created_by_role}
+              Created {new Date(form.created_at).toLocaleDateString()} by{" "}
+              <strong className="font-semibold text-foreground">
+                {form.created_by_name || form.created_by_role}
+              </strong>
+              {form.updated_by_name && (
+                <>
+                  {" "}· Last updated {new Date(form.updated_at).toLocaleString()} by{" "}
+                  <strong className="font-semibold text-foreground">{form.updated_by_name}</strong>
+                </>
+              )}
             </p>
           </div>
           <div className="flex items-center gap-3">

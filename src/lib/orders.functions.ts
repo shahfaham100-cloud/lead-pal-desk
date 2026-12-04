@@ -59,19 +59,19 @@ function cleanDate(value: unknown): string | null {
 }
 
 export const listOrders = createServerFn({ method: "GET" }).handler(async () => {
-  const { requireRole } = await import("./auth.server");
-  const role = await requireRole();
+  const user = await (await import("./auth.server")).requireUser();
+  const role = user.role;
   const { db, dbToken } = await import("./db.server");
   const { data, error } = await db().rpc("dsx_list_orders", { p_token: dbToken() });
   if (error) throw new Error(error.message);
-  return { role, orders: (data ?? []) as unknown as Order[] };
+  return { role, user, orders: (data ?? []) as unknown as Order[] };
 });
 
 export const getOrder = createServerFn({ method: "GET" })
   .inputValidator((data: { id: string }) => ({ id: String(data.id) }))
   .handler(async ({ data }) => {
-    const { requireRole } = await import("./auth.server");
-    const role = await requireRole();
+      const user = await (await import("./auth.server")).requireUser();
+    const role = user.role;
     const { db, dbToken } = await import("./db.server");
     const { data: rows, error } = await db().rpc("dsx_get_order", {
       p_token: dbToken(),
@@ -80,30 +80,38 @@ export const getOrder = createServerFn({ method: "GET" })
     const row = rows?.[0];
     if (error) throw new Error(error.message);
     if (!row) throw notFound();
-    return { role, order: row as unknown as Order };
+    return { role, user, order: row as unknown as Order };
   });
 
 export const createOrder = createServerFn({ method: "POST" }).handler(async () => {
-  const { requireRole } = await import("./auth.server");
-  const role = await requireRole(["Sales Agent", "Admin"]);
+  const user = await (await import("./auth.server")).requireUser(["Sales Agent", "Admin"]);
   const { db, dbToken } = await import("./db.server");
-  const { data, error } = await db().rpc("dsx_create_order", {
+  const { data, error } = await db().rpc("dsx_create_order_by", {
     p_token: dbToken(),
-    p_role: role,
+    p_role: user.role,
     p_items: [emptyItem()] as never,
+    p_user_id: user.id,
+    p_user_name: user.name,
   });
   if (error) throw new Error(error.message);
   return { order: data as unknown as Order };
 });
 
-export type OrderPatch = Partial<Omit<Order, "id" | "order_no" | "created_at" | "updated_at">>;
+export type OrderPatch = Partial<
+  Omit<
+    Order,
+    "id" | "order_no" | "created_at" | "updated_at" | "created_by_id" | "created_by_name" | "updated_by_name"
+  >
+>;
 
 export const updateOrder = createServerFn({ method: "POST" })
   .inputValidator((data: { id: string; patch: OrderPatch }) => data)
   .handler(async ({ data }) => {
-    const role = await (await import("./auth.server")).requireRole();
+    const user = await (await import("./auth.server")).requireUser();
+    const role = user.role;
     const p = data.patch ?? {};
-    const patch: Record<string, unknown> = {};
+    // Attribution always comes from the signed-in account, never from the browser.
+    const patch: Record<string, unknown> = { updated_by_name: user.name };
     if (role === "Vendor") {
       if ("tracking_number" in p) patch["tracking_number"] = text(p.tracking_number);
       if ("shipping_company" in p) patch["shipping_company"] = text(p.shipping_company, 300);

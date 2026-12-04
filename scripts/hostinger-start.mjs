@@ -3,7 +3,7 @@
 // use top-level await; the server is started with a dynamic import() instead.
 const required = [
   "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "DB_ACCESS_TOKEN",
-  "SESSION_SECRET", "SALES_PASSCODE", "VENDOR_PASSCODE", "ADMIN_PASSCODE",
+  "SESSION_SECRET", "ADMIN_PASSCODE",
 ];
 const missing = required.filter((name) => !process.env[name]?.trim());
 if (missing.length) {

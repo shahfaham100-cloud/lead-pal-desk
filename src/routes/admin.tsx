@@ -2,15 +2,24 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { AppHeader } from "@/components/AppHeader";
 import { StageBadge } from "@/components/StageBadge";
-import { STAGES, orderUnits, type Order } from "@/lib/session";
+import { TeamAccounts } from "@/components/TeamAccounts";
+import { STAGES, orderUnits, type Member, type Order } from "@/lib/session";
 
 const getAdminOverview = createServerFn({ method: "GET" }).handler(async () => {
-  const { requireRole } = await import("@/lib/auth.server");
-  const role = await requireRole(["Admin"]);
+  const { requireUser } = await import("@/lib/auth.server");
+  const user = await requireUser(["Admin"]);
   const { db, dbToken } = await import("@/lib/db.server");
-  const { data, error } = await db().rpc("dsx_list_orders", { p_token: dbToken() });
+  const [orders, team] = await Promise.all([
+    db().rpc("dsx_list_orders", { p_token: dbToken() }),
+    db().rpc("dsx_user_list", { p_token: dbToken() }),
+  ]);
+  const error = orders.error ?? team.error;
   if (error) throw new Error(error.message);
-  return { role, orders: (data ?? []) as unknown as Order[] };
+  return {
+    user,
+    orders: (orders.data ?? []) as unknown as Order[],
+    members: (team.data ?? []) as unknown as Member[],
+  };
 });
 
 export const Route = createFileRoute("/admin")({
@@ -32,7 +41,7 @@ export const Route = createFileRoute("/admin")({
 });
 
 function AdminPage() {
-  const { role, orders } = Route.useLoaderData();
+  const { user, orders, members } = Route.useLoaderData();
   const units = orders.reduce((sum, order) => sum + orderUnits(order), 0);
   const open = orders.filter(
     (order) => order.stage !== "Delivered" && order.stage !== "Cancelled",
@@ -40,9 +49,12 @@ function AdminPage() {
 
   return (
     <div className="min-h-screen">
-      <AppHeader role={role} />
+      <AppHeader user={user} />
       <main className="mx-auto max-w-6xl px-6 py-8">
-        <h1 className="text-2xl font-bold">Admin overview</h1>
+        <Link to="/orders" className="text-sm text-muted-foreground hover:text-foreground">
+          ← Go back
+        </Link>
+        <h1 className="mt-3 text-2xl font-bold">Admin overview</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Full visibility across every order. Admins can also delete orders from an order page.
         </p>
@@ -59,6 +71,8 @@ function AdminPage() {
             </div>
           ))}
         </div>
+
+        <TeamAccounts members={members} />
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[300px_1fr]">
           <section className="panel p-6">

@@ -61,9 +61,7 @@ Enter these in Hostinger **Environment variables**, not your ZIP:
 | `SUPABASE_PUBLISHABLE_KEY` | Same as `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env` |
 | `DB_ACCESS_TOKEN` | The exact access code you saved in Lovable |
 | `SESSION_SECRET` | Random secret, at least 32 characters |
-| `SALES_PASSCODE` | Shared Sales Agent passcode |
-| `VENDOR_PASSCODE` | Shared Vendor passcode |
-| `ADMIN_PASSCODE` | Shared Admin passcode |
+| `ADMIN_PASSCODE` | First password for the Admin account (until the Admin changes it in My Profile) |
 | `NODE_ENV` | `production` |
 
 Server URL/key must match the public values used for the local build. Generate a session secret locally using `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`; copy it only to Hostinger's protected settings. Saving environment changes redeploys the app. Use HTTPS because production sign-in cookies require it. Roles must sign in again on the new domain.

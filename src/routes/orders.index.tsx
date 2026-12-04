@@ -30,7 +30,7 @@ export const Route = createFileRoute("/orders/")({
 });
 
 function OrdersPage() {
-  const { role, orders } = Route.useLoaderData();
+  const { role, user, orders } = Route.useLoaderData();
   const router = useRouter();
   const newOrder = useServerFn(createOrder);
   const [query, setQuery] = useState("");
@@ -59,7 +59,7 @@ function OrdersPage() {
 
   return (
     <div className="min-h-screen">
-      <AppHeader role={role} />
+      <AppHeader user={user} />
       <main className="mx-auto max-w-6xl px-6 py-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {role !== "Vendor" ? (
@@ -96,11 +96,12 @@ function OrdersPage() {
         </div>
 
         <div className="panel mt-6 overflow-hidden">
-          <div className="grid grid-cols-[130px_1fr] gap-4 border-b border-border px-6 py-3 md:grid-cols-[130px_1.4fr_1fr_130px_130px]">
+          <div className="grid grid-cols-[130px_1fr] gap-4 border-b border-border px-6 py-3 md:grid-cols-[110px_1.3fr_1fr_120px_150px_125px]">
             <span className="label-caps">Order</span>
             <span className="label-caps">Customer</span>
             <span className="label-caps hidden md:block">Spec</span>
             <span className="label-caps hidden md:block">Sales agent</span>
+            <span className="label-caps hidden md:block">Submitted by</span>
             <span className="label-caps hidden md:block">Stage</span>
           </div>
           {visible.length === 0 ? (
@@ -113,7 +114,7 @@ function OrdersPage() {
                 key={order.id}
                 to="/orders/$id"
                 params={{ id: order.id }}
-                className="grid grid-cols-[130px_1fr] items-center gap-4 border-b border-border px-6 py-4 transition-colors last:border-0 hover:bg-secondary md:grid-cols-[130px_1.4fr_1fr_130px_130px]"
+                className="grid grid-cols-[130px_1fr] items-center gap-4 border-b border-border px-6 py-4 transition-colors last:border-0 hover:bg-secondary md:grid-cols-[110px_1.3fr_1fr_120px_150px_125px]"
               >
                 <span className="font-mono text-sm font-semibold">{order.order_no}</span>
                 <span className="min-w-0">
@@ -134,6 +135,14 @@ function OrdersPage() {
                 </span>
                 <span className="hidden truncate text-sm md:block">
                   {order.sales_agent_name || "—"}
+                </span>
+                <span className="hidden min-w-0 md:block">
+                  <span className="block truncate text-sm">{order.created_by_name || "—"}</span>
+                  {order.updated_by_name && (
+                    <span className="block truncate text-xs text-muted-foreground">
+                      Edited by {order.updated_by_name}
+                    </span>
+                  )}
                 </span>
                 <span className="hidden md:block">
                   <StageBadge stage={order.stage} />
