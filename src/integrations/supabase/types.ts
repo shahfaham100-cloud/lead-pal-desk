@@ -26,23 +26,24 @@ export type Database = {
           email: string
           fabric: string
           id: string
-          items: Json
-          mockup_files: Json
+          items: NonNullable<Json>
+          mockup_files: NonNullable<Json>
           mockup_url: string
           order_no: string
           phone: string
-          print_files: Json
+          print_files: NonNullable<Json>
           print_files_url: string
           product_type: string
           sales_agent_name: string
           sales_notes: string
           shipping_company: string
-          sizes: Json
+          sizes: NonNullable<Json>
           stage: string
           tracking_number: string
           updated_at: string
           vendor_notes: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -54,18 +55,18 @@ export type Database = {
           email?: string
           fabric?: string
           id?: string
-          items?: Json
-          mockup_files?: Json
+          items?: NonNullable<Json>
+          mockup_files?: NonNullable<Json>
           mockup_url?: string
           order_no?: string
           phone?: string
-          print_files?: Json
+          print_files?: NonNullable<Json>
           print_files_url?: string
           product_type?: string
           sales_agent_name?: string
           sales_notes?: string
           shipping_company?: string
-          sizes?: Json
+          sizes?: NonNullable<Json>
           stage?: string
           tracking_number?: string
           updated_at?: string
@@ -82,18 +83,18 @@ export type Database = {
           email?: string
           fabric?: string
           id?: string
-          items?: Json
-          mockup_files?: Json
+          items?: NonNullable<Json>
+          mockup_files?: NonNullable<Json>
           mockup_url?: string
           order_no?: string
           phone?: string
-          print_files?: Json
+          print_files?: NonNullable<Json>
           print_files_url?: string
           product_type?: string
           sales_agent_name?: string
           sales_notes?: string
           shipping_company?: string
-          sizes?: Json
+          sizes?: NonNullable<Json>
           stage?: string
           tracking_number?: string
           updated_at?: string
@@ -119,18 +120,18 @@ export type Database = {
           email: string
           fabric: string
           id: string
-          items: Json
-          mockup_files: Json
+          items: NonNullable<Json>
+          mockup_files: NonNullable<Json>
           mockup_url: string
           order_no: string
           phone: string
-          print_files: Json
+          print_files: NonNullable<Json>
           print_files_url: string
           product_type: string
           sales_agent_name: string
           sales_notes: string
           shipping_company: string
-          sizes: Json
+          sizes: NonNullable<Json>
           stage: string
           tracking_number: string
           updated_at: string
@@ -160,18 +161,18 @@ export type Database = {
           email: string
           fabric: string
           id: string
-          items: Json
-          mockup_files: Json
+          items: NonNullable<Json>
+          mockup_files: NonNullable<Json>
           mockup_url: string
           order_no: string
           phone: string
-          print_files: Json
+          print_files: NonNullable<Json>
           print_files_url: string
           product_type: string
           sales_agent_name: string
           sales_notes: string
           shipping_company: string
-          sizes: Json
+          sizes: NonNullable<Json>
           stage: string
           tracking_number: string
           updated_at: string
@@ -197,18 +198,18 @@ export type Database = {
           email: string
           fabric: string
           id: string
-          items: Json
-          mockup_files: Json
+          items: NonNullable<Json>
+          mockup_files: NonNullable<Json>
           mockup_url: string
           order_no: string
           phone: string
-          print_files: Json
+          print_files: NonNullable<Json>
           print_files_url: string
           product_type: string
           sales_agent_name: string
           sales_notes: string
           shipping_company: string
-          sizes: Json
+          sizes: NonNullable<Json>
           stage: string
           tracking_number: string
           updated_at: string
@@ -222,7 +223,10 @@ export type Database = {
         }
       }
       dsx_register_token: { Args: { p_token: string }; Returns: boolean }
-      dsx_request_has_token: { Args: never; Returns: boolean }
+      dsx_request_has_token: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       dsx_update_order: {
         Args: { p_id: string; p_patch: Json; p_token: string }
         Returns: {
@@ -236,18 +240,18 @@ export type Database = {
           email: string
           fabric: string
           id: string
-          items: Json
-          mockup_files: Json
+          items: NonNullable<Json>
+          mockup_files: NonNullable<Json>
           mockup_url: string
           order_no: string
           phone: string
-          print_files: Json
+          print_files: NonNullable<Json>
           print_files_url: string
           product_type: string
           sales_agent_name: string
           sales_notes: string
           shipping_company: string
-          sizes: Json
+          sizes: NonNullable<Json>
           stage: string
           tracking_number: string
           updated_at: string
