@@ -67,7 +67,7 @@ function SizeChartsPage() {
                     alt={chart.photoAlt}
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "auto"}
-                    className={`h-full w-full ${chart.photoFit === "contain" ? "object-contain" : "object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"}`}
+                    className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
                   />
                 </div>
                 <div className="flex min-h-24 items-center justify-between gap-3 p-5">

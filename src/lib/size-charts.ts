@@ -18,7 +18,6 @@ export type SizeChart = {
   group: string;
   photo: string;
   photoAlt: string;
-  photoFit?: "contain";
   columns: string[];
   rows: { size: string; measurements: Measurement[] }[];
   measuring: string;
@@ -160,7 +159,6 @@ export const SIZE_CHARTS: SizeChart[] = [
     group: "Polos",
     photo: photoUrl(poloHalfSleeves),
     photoAlt: "Dark green half-sleeved polo shirt on a hanger",
-    photoFit: "contain",
     ...topReference,
   },
   {
@@ -169,7 +167,6 @@ export const SIZE_CHARTS: SizeChart[] = [
     group: "Polos",
     photo: photoUrl(poloLongSleeves),
     photoAlt: "Green long-sleeved polo shirt with ribbed cuffs",
-    photoFit: "contain",
     ...topReference,
   },
   {
@@ -178,7 +175,6 @@ export const SIZE_CHARTS: SizeChart[] = [
     group: "T-shirts",
     photo: photoUrl(roundNeckFullSleeves),
     photoAlt: "Navy round-neck full-sleeved T-shirt",
-    photoFit: "contain",
     ...topReference,
   },
   {
@@ -203,7 +199,6 @@ export const SIZE_CHARTS: SizeChart[] = [
     group: "Layers",
     photo: photoUrl(jumpers),
     photoAlt: "Brown round-neck knitted jumper with long sleeves",
-    photoFit: "contain",
     ...topReference,
   },
   {

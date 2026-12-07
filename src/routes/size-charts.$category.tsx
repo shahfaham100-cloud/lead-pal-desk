@@ -174,7 +174,7 @@ function CategoryPage() {
                 <img
                   src={chart.photo}
                   alt={chart.photoAlt}
-                  className={`aspect-[4/3] w-full ${chart.photoFit === "contain" ? "object-contain" : "object-cover"}`}
+                  className="aspect-[4/3] w-full object-cover"
                   loading="lazy"
                 />
                 <span className="absolute right-3 top-3 rounded-md bg-card p-2 text-foreground">
