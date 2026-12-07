@@ -13,3 +13,5 @@
 - Package only bundled server/public output for Hostinger and validate required runtime settings at startup; credentials must never enter deployment archives.
 - Accounts are app-managed rows (users + a separate roles table) reached only through token-gated `dsx_user_*` database functions, with passwords hashed in the database; do not use the backend's built-in auth, because the Hostinger deployment has no private server key for admin actions.
 - The session cookie stores only the user id; role and approval status are re-read from the database on every request so suspensions apply immediately.
+- Keep the size-chart catalogue in one browser-safe data module and render a category directory plus a parameterized detail route; this keeps measurements and portfolio references replaceable without duplicating pages.
+- Resolve externalized catalogue photos against the Lovable published asset origin so their URLs also work on Hostinger.

@@ -8,3 +8,9 @@
 # Accounts and approvals
 
 - [x] Email/password accounts with Admin approval, team management, My Profile, order attribution.
+
+# Size Charts
+
+- [x] Add category directory and individual size-chart pages with sample portfolio photos.
+- [x] Use sourced internet size guides until the user's own charts and portfolios arrive.
+- [x] Verify category navigation, measurements, and mobile layout.

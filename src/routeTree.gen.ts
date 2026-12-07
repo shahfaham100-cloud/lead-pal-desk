@@ -14,6 +14,8 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as OrdersIndexRouteImport } from './routes/orders.index'
 import { Route as OrdersIdRouteImport } from './routes/orders.$id'
+import { Route as SizeChartsIndexRouteImport } from './routes/size-charts.index'
+import { Route as SizeChartsCategoryRouteImport } from './routes/size-charts.$category'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,20 +42,34 @@ const OrdersIdRoute = OrdersIdRouteImport.update({
   path: '/orders/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SizeChartsIndexRoute = SizeChartsIndexRouteImport.update({
+  id: '/size-charts/',
+  path: '/size-charts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SizeChartsCategoryRoute = SizeChartsCategoryRouteImport.update({
+  id: '/size-charts/$category',
+  path: '/size-charts/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/profile': typeof ProfileRoute
   '/orders/$id': typeof OrdersIdRoute
+  '/size-charts/$category': typeof SizeChartsCategoryRoute
   '/orders/': typeof OrdersIndexRoute
+  '/size-charts/': typeof SizeChartsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/profile': typeof ProfileRoute
   '/orders/$id': typeof OrdersIdRoute
+  '/size-charts/$category': typeof SizeChartsCategoryRoute
   '/orders': typeof OrdersIndexRoute
+  '/size-charts': typeof SizeChartsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,14 +77,38 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/profile': typeof ProfileRoute
   '/orders/$id': typeof OrdersIdRoute
+  '/size-charts/$category': typeof SizeChartsCategoryRoute
   '/orders/': typeof OrdersIndexRoute
+  '/size-charts/': typeof SizeChartsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/profile' | '/orders/$id' | '/orders/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/profile'
+    | '/orders/$id'
+    | '/size-charts/$category'
+    | '/orders/'
+    | '/size-charts/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/profile' | '/orders/$id' | '/orders'
-  id: '__root__' | '/' | '/admin' | '/profile' | '/orders/$id' | '/orders/'
+  to:
+    | '/'
+    | '/admin'
+    | '/profile'
+    | '/orders/$id'
+    | '/size-charts/$category'
+    | '/orders'
+    | '/size-charts'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/profile'
+    | '/orders/$id'
+    | '/size-charts/$category'
+    | '/orders/'
+    | '/size-charts/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,7 +116,9 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   ProfileRoute: typeof ProfileRoute
   OrdersIdRoute: typeof OrdersIdRoute
+  SizeChartsCategoryRoute: typeof SizeChartsCategoryRoute
   OrdersIndexRoute: typeof OrdersIndexRoute
+  SizeChartsIndexRoute: typeof SizeChartsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +158,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrdersIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/size-charts/': {
+      id: '/size-charts/'
+      path: '/size-charts'
+      fullPath: '/size-charts/'
+      preLoaderRoute: typeof SizeChartsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/size-charts/$category': {
+      id: '/size-charts/$category'
+      path: '/size-charts/$category'
+      fullPath: '/size-charts/$category'
+      preLoaderRoute: typeof SizeChartsCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -124,7 +180,9 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   ProfileRoute: ProfileRoute,
   OrdersIdRoute: OrdersIdRoute,
+  SizeChartsCategoryRoute: SizeChartsCategoryRoute,
   OrdersIndexRoute: OrdersIndexRoute,
+  SizeChartsIndexRoute: SizeChartsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

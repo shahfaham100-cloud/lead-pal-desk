@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { signOut } from "@/lib/auth.functions";
 import icon from "@/assets/dsx-icon.png";
 import type { CurrentUser } from "@/lib/session";
+import { Button } from "@/components/ui/button";
 
 export function AppHeader({ user }: { user: CurrentUser }) {
   const router = useRouter();
@@ -22,7 +23,14 @@ export function AppHeader({ user }: { user: CurrentUser }) {
             Production Tracker
           </span>
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Button
+            asChild
+            variant="ghost"
+            className={`h-auto p-0 hover:bg-transparent ${linkClass}`}
+          >
+            <Link to="/size-charts">Size Charts</Link>
+          </Button>
           {user.role === "Admin" && (
             <Link to="/admin" className={linkClass}>
               Admin
