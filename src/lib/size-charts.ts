@@ -1,7 +1,9 @@
-import polo from "@/assets/size-charts/polo.jpg.asset.json";
+import poloHalfSleeves from "@/assets/size-charts/polo-half-sleeves.png.asset.json";
+import poloLongSleeves from "@/assets/size-charts/polo-long-sleeves.png.asset.json";
+import roundNeckFullSleeves from "@/assets/size-charts/round-neck-full-sleeves.png.asset.json";
 import tshirts from "@/assets/size-charts/tshirts.jpg.asset.json";
 import hoodies from "@/assets/size-charts/hoodies.jpg.asset.json";
-import jumpers from "@/assets/size-charts/knit-jumper.jpg.asset.json";
+import jumpers from "@/assets/size-charts/jumper-brown.png.asset.json";
 import trousers from "@/assets/size-charts/trousers.jpg.asset.json";
 import shorts from "@/assets/size-charts/shorts.jpg.asset.json";
 import hats from "@/assets/size-charts/hats.jpg.asset.json";
@@ -16,6 +18,7 @@ export type SizeChart = {
   group: string;
   photo: string;
   photoAlt: string;
+  photoFit?: "contain";
   columns: string[];
   rows: { size: string; measurements: Measurement[] }[];
   measuring: string;
@@ -155,24 +158,27 @@ export const SIZE_CHARTS: SizeChart[] = [
     slug: "polo-half-sleeves",
     name: "Polo Half Sleeves",
     group: "Polos",
-    photo: photoUrl(polo),
-    photoAlt: "Colourful short-sleeved polo shirts laid flat",
+    photo: photoUrl(poloHalfSleeves),
+    photoAlt: "Dark green half-sleeved polo shirt on a hanger",
+    photoFit: "contain",
     ...topReference,
   },
   {
     slug: "polo-long-sleeves",
     name: "Polo Long Sleeves",
     group: "Polos",
-    photo: photoUrl(polo),
-    photoAlt: "Polo shirt colours and collar details — temporary style reference",
+    photo: photoUrl(poloLongSleeves),
+    photoAlt: "Green long-sleeved polo shirt with ribbed cuffs",
+    photoFit: "contain",
     ...topReference,
   },
   {
     slug: "round-neck-full-sleeves",
     name: "Round Neck Full Sleeves",
     group: "T-shirts",
-    photo: photoUrl(jumpers),
-    photoAlt: "Long-sleeved round-neck garment — temporary style reference",
+    photo: photoUrl(roundNeckFullSleeves),
+    photoAlt: "Navy round-neck full-sleeved T-shirt",
+    photoFit: "contain",
     ...topReference,
   },
   {
@@ -196,7 +202,8 @@ export const SIZE_CHARTS: SizeChart[] = [
     name: "Jumpers",
     group: "Layers",
     photo: photoUrl(jumpers),
-    photoAlt: "Folded striped round-neck knitted jumper",
+    photoAlt: "Brown round-neck knitted jumper with long sleeves",
+    photoFit: "contain",
     ...topReference,
   },
   {
