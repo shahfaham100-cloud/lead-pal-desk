@@ -15,3 +15,5 @@
 - The session cookie stores only the user id; role and approval status are re-read from the database on every request so suspensions apply immediately.
 - Keep the size-chart catalogue in one browser-safe data module and render a category directory plus a parameterized detail route; this keeps measurements and portfolio references replaceable without duplicating pages.
 - Resolve externalized catalogue photos against the Lovable published asset origin so their URLs also work on Hostinger.
+
+- Team role changes use the token-gated role RPC after verifying the current Admin session; serialize changes in the database and preserve an approved Admin to avoid lockout.

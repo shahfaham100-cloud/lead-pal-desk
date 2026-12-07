@@ -1,13 +1,15 @@
 import { useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import {
   deleteMember,
   setMemberPassword,
+  setMemberRole,
   setMemberStatus,
   type MemberAction,
 } from "@/lib/team.functions";
-import { MIN_PASSWORD, canDeleteMember, type Member } from "@/lib/session";
+import { MIN_PASSWORD, ROLES, canDeleteMember, type Member, type Role } from "@/lib/session";
 
 const GROUPS = [
   { title: "Pending approval", match: (m: Member) => m.status === "pending" },
@@ -21,11 +23,13 @@ const GROUPS = [
 const smallButton =
   "rounded-md border border-input bg-card px-2.5 py-1 text-xs font-semibold transition-colors hover:bg-secondary disabled:opacity-60";
 
-export function TeamAccounts({ members }: { members: Member[] }) {
+export function TeamAccounts({ members, currentUserId }: { members: Member[]; currentUserId: string }) {
   const router = useRouter();
   const changeStatus = useServerFn(setMemberStatus);
   const removeMember = useServerFn(deleteMember);
   const changePassword = useServerFn(setMemberPassword);
+  const changeRole = useServerFn(setMemberRole);
+  const roleMutation = useMutation({ mutationFn: changeRole });
   const [busy, setBusy] = useState<string | null>(null);
   const [passwordFor, setPasswordFor] = useState<string | null>(null);
   const [password, setPassword] = useState("");
@@ -36,7 +40,7 @@ export function TeamAccounts({ members }: { members: Member[] }) {
     setMessage(null);
     try {
       await work();
-      await router.invalidate();
+      await router.invalidate({ sync: true });
       setMessage({ ok: true, text });
     } catch (caught) {
       setMessage({ ok: false, text: caught instanceof Error ? caught.message : "Action failed." });
@@ -51,16 +55,28 @@ export function TeamAccounts({ members }: { members: Member[] }) {
     );
   }
 
+  function assignRole(member: Member, role: Role) {
+    if (role === member.role) return;
+    if (role === "Admin" && !confirm(`Make ${member.full_name || member.email} an Admin? They will have full access to orders and team accounts.`)) return;
+    if (member.role === "Admin" && !confirm(`Change ${member.full_name || member.email} from Admin to ${role}? They will lose Admin access immediately.`)) return;
+    return run(member.id, `${member.full_name || member.email} is now ${role}.`, () =>
+      roleMutation.mutateAsync({ data: { id: member.id, role } }),
+    );
+  }
+
   return (
     <section className="panel mt-8 overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-4">
         <h2 className="label-caps">Team accounts</h2>
         {message && (
-          <p className={`text-sm ${message.ok ? "text-primary" : "text-destructive"}`}>
+          <p role="status" className={`text-sm ${message.ok ? "text-primary" : "text-destructive"}`}>
             {message.text}
           </p>
         )}
       </div>
+      <p className="border-b border-border px-6 py-3 text-xs text-muted-foreground">
+        Admins can assign roles and add more Admins. Approve an account before selecting Admin. Your own role is protected.
+      </p>
       {GROUPS.map((group) => {
         const list = members.filter(group.match);
         return (
@@ -73,7 +89,8 @@ export function TeamAccounts({ members }: { members: Member[] }) {
             ) : (
               list.map((member) => {
                 const isAdmin = member.role === "Admin";
-                const working = busy === member.id;
+                const working = busy !== null;
+                const isSelf = member.id === currentUserId;
                 return (
                   <div key={member.id} className="border-t border-border px-6 py-4 first:border-0">
                     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -94,6 +111,22 @@ export function TeamAccounts({ members }: { members: Member[] }) {
                           {member.email} · joined {new Date(member.created_at).toLocaleDateString()}
                         </p>
                       </div>
+                      <label className="flex items-center gap-2 text-xs font-semibold">
+                        Role{isSelf ? " (you)" : ""}
+                        <select
+                          aria-label={`Role for ${member.email}`}
+                          value={member.role}
+                          disabled={working || isSelf}
+                          onChange={(event) => assignRole(member, event.target.value as Role)}
+                          className="rounded-md border border-input bg-card px-2.5 py-1.5 text-xs outline-none focus:border-primary focus:ring-2 focus:ring-ring/25 disabled:opacity-60"
+                        >
+                          {ROLES.map((role) => (
+                            <option key={role} value={role} disabled={role === "Admin" && member.status !== "approved"}>
+                              {role}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
                       {!isAdmin && (
                         <div className="flex flex-wrap gap-2">
                           {member.status !== "approved" && (

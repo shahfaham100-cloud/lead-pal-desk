@@ -424,6 +424,15 @@ export type Database = {
         Args: { p_id: string; p_password: string; p_token: string }
         Returns: boolean
       }
+      dsx_user_set_role: {
+        Args: {
+          p_actor_id: string
+          p_id: string
+          p_role: string
+          p_token: string
+        }
+        Returns: Json
+      }
       dsx_user_set_status: {
         Args: { p_id: string; p_status: string; p_token: string }
         Returns: boolean

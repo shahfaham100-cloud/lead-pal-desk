@@ -14,3 +14,8 @@
 - [x] Add category directory and individual size-chart pages with sample portfolio photos.
 - [x] Use sourced internet size guides until the user's own charts and portfolios arrive.
 - [x] Verify category navigation, measurements, and mobile layout.
+
+# Team role selection
+
+- [x] Add secure role selection in Team accounts, supporting multiple Admins.
+- [x] Test role changes, permissions, and Admin safeguards.

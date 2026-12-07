@@ -72,7 +72,7 @@ function AdminPage() {
           ))}
         </div>
 
-        <TeamAccounts members={members} />
+        <TeamAccounts members={members} currentUserId={user.id} />
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[300px_1fr]">
           <section className="panel p-6">

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { canDeleteMember, canSignUpAs, shippingType, signInBlock } from "../src/lib/session.ts";
+import { canDeleteMember, canSignUpAs, roleChangeBlock, shippingType, signInBlock } from "../src/lib/session.ts";
 
 test("a pending account cannot sign in until an Admin approves it", () => {
   expect(signInBlock("pending")).not.toBeNull();
@@ -29,4 +29,40 @@ test("shipping type defaults to Standard Shipping", () => {
   expect(shippingType(undefined)).toBe("Standard Shipping");
   expect(shippingType("Overnight")).toBe("Standard Shipping");
   expect(shippingType("Express Shipping")).toBe("Express Shipping");
+});
+
+const admin = { id: "admin", role: "Admin", status: "approved" };
+const member = { id: "member", status: "approved" };
+
+test("approved Admins can assign all three team roles", () => {
+  for (const role of ["Sales Agent", "Vendor", "Admin"]) {
+    expect(roleChangeBlock(admin, member, role)).toBeNull();
+  }
+});
+
+test("Sales Agents and Vendors cannot assign roles", () => {
+  for (const role of ["Sales Agent", "Vendor"]) {
+    expect(roleChangeBlock({ ...admin, role }, member, "Admin")).not.toBeNull();
+  }
+});
+
+test("only approved Admins can assign roles", () => {
+  for (const status of ["pending", "rejected", "suspended"]) {
+    expect(roleChangeBlock({ ...admin, status }, member, "Vendor")).not.toBeNull();
+  }
+});
+
+test("Admins cannot change their own role", () => {
+  expect(roleChangeBlock(admin, { ...member, id: admin.id }, "Vendor")).not.toBeNull();
+});
+
+test("promotion to Admin requires an approved account", () => {
+  for (const status of ["pending", "rejected", "suspended"]) {
+    expect(roleChangeBlock(admin, { ...member, status }, "Admin")).not.toBeNull();
+    expect(roleChangeBlock(admin, { ...member, status }, "Vendor")).toBeNull();
+  }
+});
+
+test("unknown roles cannot be assigned", () => {
+  expect(roleChangeBlock(admin, member, "Owner")).not.toBeNull();
 });

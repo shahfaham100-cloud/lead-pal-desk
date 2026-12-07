@@ -43,6 +43,18 @@ export function canDeleteMember(member: Pick<Member, "status" | "role">): boolea
   return (member.status === "rejected" || member.status === "suspended") && member.role !== "Admin";
 }
 
+export function roleChangeBlock(
+  actor: Pick<Member, "id" | "role" | "status">,
+  member: Pick<Member, "id" | "status">,
+  nextRole: string,
+): string | null {
+  if (actor.role !== "Admin" || actor.status !== "approved") return "Only approved Admins can change roles.";
+  if (!(ROLES as readonly string[]).includes(nextRole)) return "Unknown role.";
+  if (actor.id === member.id) return "You cannot change your own role.";
+  if (nextRole === "Admin" && member.status !== "approved") return "Approve this account before making it an Admin.";
+  return null;
+}
+
 export const STAGES = [
   "Awaiting Design",
   "Design Ready",
