@@ -63,10 +63,10 @@ function SizeChartsPage() {
               <Link to="/size-charts/$category" params={{ category: chart.slug }}>
                 <div className="aspect-[4/3] overflow-hidden bg-muted">
                   <img
-                    src={chart.photo}
-                    alt={chart.photoAlt}
-                    width={chart.width}
-                    height={chart.height}
+                    src={chart.categoryPhoto}
+                    alt={chart.categoryPhotoAlt}
+                    width={1200}
+                    height={900}
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "auto"}
                     className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"

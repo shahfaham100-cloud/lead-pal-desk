@@ -14,6 +14,8 @@
 - [x] Add category directory and individual size-chart pages with sample portfolio photos.
 - [x] Replace dummy categories and internet measurements with the eight original client charts.
 - [x] Verify all eight client-chart pages, enlarged viewing, and mobile layout (identity simulated).
+- [x] Generate eight garment-specific category images without changing the original client charts.
+- [x] Verify all eight generated category images, original chart enlargement, and mobile layout (identity simulated).
 
 # Team role selection
 
