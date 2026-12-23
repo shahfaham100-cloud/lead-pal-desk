@@ -12,12 +12,12 @@ export const Route = createFileRoute("/size-charts/")({
       {
         name: "description",
         content:
-          "Garment size charts and portfolio collections for DSX Printing Services polos, T-shirts, hoodies, trousers and more.",
+          "Client-supplied size charts for DSX Printing Services polo shirts, dress shirts, shorts, trousers, hoodies, kids and children.",
       },
       { property: "og:title", content: "Size Charts — DSX Printing Services" },
       {
         property: "og:description",
-        content: "Browse garment measurements and portfolio collections by category.",
+        content: "Browse the eight client-supplied garment size charts by category.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -45,7 +45,7 @@ function SizeChartsPage() {
         </Button>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-6">
           <div>
-            <p className="mb-2 font-mono text-xs uppercase text-primary">Garment reference</p>
+            <p className="mb-2 font-mono text-xs uppercase text-primary">Client size charts</p>
             <h1 className="text-3xl font-semibold tracking-normal">Size Charts</h1>
           </div>
           <span className="font-mono text-sm text-muted-foreground">
@@ -65,6 +65,8 @@ function SizeChartsPage() {
                   <img
                     src={chart.photo}
                     alt={chart.photoAlt}
+                    width={chart.width}
+                    height={chart.height}
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "auto"}
                     className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"

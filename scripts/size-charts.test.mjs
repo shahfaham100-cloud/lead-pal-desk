@@ -1,42 +1,42 @@
 import { expect, test } from "bun:test";
-import { displayMeasurement, findSizeChart, SIZE_CHARTS } from "../src/lib/size-charts.ts";
+import { findSizeChart, SIZE_CHARTS } from "../src/lib/size-charts.ts";
 
-test("each requested garment category has a distinct chart", () => {
-  for (const slug of [
-    "polo-half-sleeves",
-    "polo-long-sleeves",
-    "round-neck-full-sleeves",
-    "round-neck-t-shirts",
-    "hoodies",
-    "jumpers",
-    "trousers",
-    "shorts",
-    "hats",
-  ]) {
-    expect(findSizeChart(slug)?.slug).toBe(slug);
-  }
-  expect(new Set(SIZE_CHARTS.map((chart) => chart.slug)).size).toBe(SIZE_CHARTS.length);
+test("the catalogue contains exactly the eight client categories in supplied order", () => {
+  expect(SIZE_CHARTS.map((chart) => chart.name)).toEqual([
+    "Long-sleeved polo shirts",
+    "Dress Shirt",
+    "Shorts",
+    "Trousers",
+    "Hoodie",
+    "Kids",
+    "Children",
+    "Polo Shirt",
+  ]);
+  expect(new Set(SIZE_CHARTS.map((chart) => chart.slug)).size).toBe(8);
   expect(findSizeChart("not-a-category")).toBeUndefined();
 });
 
-test("converting centimetres to inches uses 2.54 centimetres per inch", () => {
-  expect(displayMeasurement(25.4, "in")).toBe("10.0");
-  expect(displayMeasurement(25.4, "cm")).toBe("25.4");
-  expect(displayMeasurement([25.4, 50.8], "in")).toBe("10.0–20.0");
+test("each category uses its corresponding original client chart", () => {
+  const expected = {
+    "polo-long-sleeves": "client-polo-long-sleeves.png",
+    "dress-shirt": "client-dress-shirt.png",
+    shorts: "client-shorts.png",
+    trousers: "client-trousers.png",
+    hoodies: "client-hoodie.jpeg",
+    kids: "client-kids.jpeg",
+    children: "client-children.png",
+    "polo-half-sleeves": "client-polo-shirt.png",
+  };
+  for (const [slug, filename] of Object.entries(expected)) {
+    expect(findSizeChart(slug)?.photo).toEndWith(`/${filename}`);
+    expect(findSizeChart(slug)?.photo).toStartWith(
+      "https://lead-pal-desk.lovable.app/__l5e/assets-v1/",
+    );
+  }
 });
 
-test("online references retain their published medium-size measurements", () => {
-  expect(findSizeChart("hoodies")?.rows.find((row) => row.size === "M")?.measurements).toEqual([
-    [98, 102],
-    [88, 92],
-    [40, 41],
-  ]);
-  expect(findSizeChart("trousers")?.rows.find((row) => row.size === "M")?.measurements).toEqual([
-    [86, 90],
-    [97, 102],
-    [56, 58],
-  ]);
-  expect(findSizeChart("hats")?.rows.find((row) => row.size === "M")?.measurements).toEqual([
-    [56, 57],
-  ]);
+test("former dummy-only categories are no longer offered", () => {
+  for (const slug of ["round-neck-full-sleeves", "round-neck-t-shirts", "jumpers", "hats"]) {
+    expect(findSizeChart(slug)).toBeUndefined();
+  }
 });
